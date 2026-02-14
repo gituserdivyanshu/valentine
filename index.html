@@ -1,99 +1,200 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <title>Be My Valentine 💖</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Be My Valentine ❤️</title>
 
-  <style>
-    body {
-      height: 100vh;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      background: #ffe6ec;
-      font-family: Arial, sans-serif;
-    }
+<style>
+body {
+  margin:0;
+  overflow:hidden;
+  font-family: Arial, sans-serif;
+  background: linear-gradient(135deg,#ffd6e0,#ffeef3);
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  height:100vh;
+}
 
-    .card {
-      background: white;
-      padding: 40px;
-      border-radius: 16px;
-      text-align: center;
-      box-shadow: 0 10px 25px rgba(0,0,0,0.15);
-      width: 320px;
-    }
+.card{
+  background:white;
+  padding:35px;
+  border-radius:18px;
+  text-align:center;
+  box-shadow:0 15px 35px rgba(0,0,0,0.2);
+  width:320px;
+  position:relative;
+  z-index:2;
+}
 
-    h1 {
-      margin-bottom: 30px;
-    }
+h1{
+  margin-bottom:10px;
+}
 
-    button {
-      font-size: 18px;
-      padding: 12px 22px;
-      border-radius: 10px;
-      border: none;
-      cursor: pointer;
-      position: relative;
-    }
+button{
+  padding:12px 22px;
+  font-size:18px;
+  border:none;
+  border-radius:10px;
+  cursor:pointer;
+}
 
-    #yesBtn {
-      background: #ff4d6d;
-      color: white;
-      margin-right: 15px;
-    }
+#yesBtn{
+  background:#ff4d6d;
+  color:white;
+  margin-right:10px;
+}
 
-    #noBtn {
-      background: #ddd;
-      position: absolute;
-    }
+#noBtn{
+  background:#ddd;
+  position:absolute;
+}
 
-    .buttons {
-      position: relative;
-      height: 60px;
-    }
-  </style>
+.buttons{
+  position:relative;
+  height:70px;
+}
+
+/* Floating hearts */
+.heart{
+  position:fixed;
+  bottom:-20px;
+  font-size:20px;
+  animation:floatUp 6s linear infinite;
+}
+
+@keyframes floatUp{
+  from{transform:translateY(0);opacity:1;}
+  to{transform:translateY(-110vh);opacity:0;}
+}
+
+/* Countdown */
+#countdown{
+  margin-bottom:15px;
+  font-size:14px;
+  color:#555;
+}
+</style>
 </head>
 
 <body>
-  <div class="card">
-    <h1>Hi, Dr. Tuhs....Will you be my Valentine? 💘</h1>
 
-    <div class="buttons">
-      <button id="yesBtn">Yes ❤️</button>
-      <button id="noBtn">No 💔</button>
-    </div>
+<div class="card">
+  <h1>Will you be my Valentine? 💘</h1>
+  <div id="countdown"></div>
+
+  <div class="buttons">
+    <button id="yesBtn">Yes ❤️</button>
+    <button id="noBtn">No 💔</button>
   </div>
+</div>
 
-  <script>
-    const noBtn = document.getElementById("noBtn");
+<!-- Background Music -->
+<audio id="music" loop>
+  <source src="https://cdn.pixabay.com/download/audio/2022/03/15/audio_115b9bcefa.mp3?filename=romantic-background-112191.mp3" type="audio/mp3">
+</audio>
 
-    noBtn.addEventListener("mouseenter", () => {
-      const maxX = window.innerWidth - noBtn.offsetWidth;
-      const maxY = window.innerHeight - noBtn.offsetHeight;
+<script>
 
-      const x = Math.random() * maxX;
-      const y = Math.random() * maxY;
+/* ---------- PLAY MUSIC AFTER FIRST CLICK ---------- */
+document.body.addEventListener("click",()=>{
+  document.getElementById("music").play();
+},{once:true});
 
-      noBtn.style.position = "fixed";
-      noBtn.style.left = `${x}px`;
-      noBtn.style.top = `${y}px`;
-    });
+/* ---------- RUNAWAY NO BUTTON ---------- */
+const noBtn=document.getElementById("noBtn");
 
-    document.getElementById("yesBtn").addEventListener("click", () => {
-      document.body.innerHTML = `
-        <div style="
-          height:100vh;
-          display:flex;
-          align-items:center;
-          justify-content:center;
-          background:#ffe6ec;
-          font-family:Arial;
-          text-align:center;
-        ">
-          <h1>YAY!!! 💖🥰<br>You just made me the happiest person ❤️</h1>
-        </div>
-      `;
-    });
-  </script>
+noBtn.addEventListener("mouseenter",()=>{
+  const maxX=window.innerWidth-noBtn.offsetWidth;
+  const maxY=window.innerHeight-noBtn.offsetHeight;
+
+  noBtn.style.position="fixed";
+  noBtn.style.left=Math.random()*maxX+"px";
+  noBtn.style.top=Math.random()*maxY+"px";
+});
+
+/* ---------- FLOATING HEARTS ---------- */
+function createHeart(){
+  const heart=document.createElement("div");
+  heart.className="heart";
+  heart.innerHTML="❤️";
+  heart.style.left=Math.random()*100+"vw";
+  heart.style.fontSize=(15+Math.random()*25)+"px";
+  document.body.appendChild(heart);
+
+  setTimeout(()=>heart.remove(),6000);
+}
+setInterval(createHeart,400);
+
+/* ---------- CONFETTI ---------- */
+function confetti(){
+  for(let i=0;i<120;i++){
+    const conf=document.createElement("div");
+    conf.style.position="fixed";
+    conf.style.width="8px";
+    conf.style.height="8px";
+    conf.style.background=`hsl(${Math.random()*360},100%,50%)`;
+    conf.style.left=Math.random()*100+"vw";
+    conf.style.top="-10px";
+    conf.style.opacity=0.8;
+    conf.style.zIndex=3;
+    document.body.appendChild(conf);
+
+    let fall=setInterval(()=>{
+      conf.style.top=(conf.offsetTop+5)+"px";
+      if(conf.offsetTop>window.innerHeight){
+        conf.remove();
+        clearInterval(fall);
+      }
+    },20);
+  }
+}
+
+/* ---------- YES BUTTON RESULT PAGE ---------- */
+document.getElementById("yesBtn").onclick=()=>{
+  confetti();
+
+  setTimeout(()=>{
+    document.body.innerHTML=`
+    <div style="
+      height:100vh;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      text-align:center;
+      font-family:Arial;
+      background:linear-gradient(135deg,#ffd6e0,#ffeef3);
+      padding:20px;
+    ">
+      <div>
+        <h1>YAY!!! 💖🥰</h1>
+        <h2>You just made me the happiest husband ❤️</h2>
+        <p>
+        Every day with you is my favorite day.<br>
+        Thank you for being my partner, my peace, and my forever Valentine.
+        </p>
+      </div>
+    </div>`;
+  },800);
+};
+
+/* ---------- COUNTDOWN TO VALENTINE ---------- */
+function updateCountdown(){
+  const now=new Date();
+  const year=now.getMonth()>1?now.getFullYear()+1:now.getFullYear();
+  const valentine=new Date(year,1,14);
+  const diff=valentine-now;
+
+  const d=Math.floor(diff/(1000*60*60*24));
+  const h=Math.floor((diff/(1000*60*60))%24);
+
+  document.getElementById("countdown").innerText=
+    `${d} days ${h} hours until Valentine's Day ❤️`;
+}
+updateCountdown();
+setInterval(updateCountdown,60000);
+
+</script>
 </body>
 </html>
